@@ -1,24 +1,29 @@
-import { DarkTheme, DefaultTheme, ThemeProvider } from '@react-navigation/native';
-import { Stack } from 'expo-router';
-import { StatusBar } from 'expo-status-bar';
-import 'react-native-reanimated';
+import AntDesign from '@expo/vector-icons/AntDesign';
+import { Tabs } from "expo-router";
+import { Platform, StyleSheet } from "react-native";
 
-import { useColorScheme } from '@/hooks/use-color-scheme';
 
-export const unstable_settings = {
-  anchor: '(tabs)',
-};
+const IS_WEB = Platform.OS === 'web';
 
 export default function RootLayout() {
-  const colorScheme = useColorScheme();
-
   return (
-    <ThemeProvider value={colorScheme === 'dark' ? DarkTheme : DefaultTheme}>
-      <Stack>
-        <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
-        <Stack.Screen name="modal" options={{ presentation: 'modal', title: 'Modal' }} />
-      </Stack>
-      <StatusBar style="auto" />
-    </ThemeProvider>
-  );
+    <Tabs screenOptions={{
+      headerShown: false,
+      tabBarPosition: IS_WEB ? "top" : "bottom"
+      
+    }}>
+      <Tabs.Screen name="index" options={{
+        title: "Home",
+        tabBarIcon: ({color}) => (
+          <AntDesign name="home" size={24} color={color} />
+        ),
+      }} />
+    </Tabs>
+  )
 }
+
+const styles = StyleSheet.create({
+  navbarWeb: {
+
+  }
+})
