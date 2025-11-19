@@ -1,7 +1,7 @@
 import AntDesign from '@expo/vector-icons/AntDesign';
 import { Tabs } from "expo-router";
-import { Platform, StyleSheet } from "react-native";
-
+import { Platform } from "react-native";
+import "../global.css";
 
 const IS_WEB = Platform.OS === 'web';
 
@@ -22,8 +22,4 @@ export default function RootLayout() {
   )
 }
 
-const styles = StyleSheet.create({
-  navbarWeb: {
 
-  }
-})
